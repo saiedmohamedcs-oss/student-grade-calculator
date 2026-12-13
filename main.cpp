@@ -125,7 +125,7 @@ int main()
                 {
                     total = total + avg[i];
                 }
-9
+
                 cout << "Class Average = " << total / n << endl;
             }
             break;
