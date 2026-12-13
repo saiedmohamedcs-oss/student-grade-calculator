@@ -1,221 +1,143 @@
 #include <iostream>
 #include <string>
-#include <iomanip>
 using namespace std;
 
-const int MAX_STUDENTS = 50;
-const int SUBJECTS = 3;
-const double PASS_MARK = 50.0;
+int main()
+{
+    const int MAX = 50;
 
-int main() {
+    string name[MAX];
+    int mark1[MAX], mark2[MAX], mark3[MAX];
+    double avg[MAX];
 
-    string names[MAX_STUDENTS];
-    double marks[MAX_STUDENTS][SUBJECTS];
-    double totals[MAX_STUDENTS] = {};
-    double averages[MAX_STUDENTS] = {};
-    string grades[MAX_STUDENTS];
-    string statuses[MAX_STUDENTS];
-
-    int studentCount = 0;
     int choice;
+    int n = 0;
 
-    string subjectNames[SUBJECTS] = {
-        "Programming", "Math", "English"
-    };
+    cout << "Welcome to Student Grade Calculator" << endl;
 
-    cout << "====================================\n";
-    cout << "     STUDENT GRADE CALCULATOR\n";
-    cout << "====================================\n";
+    do
+    {
+        cout << "\n1. Enter Students Data" << endl;
+        cout << "2. Show Students Results" << endl;
+        cout << "3. Show Class Average" << endl;
+        cout << "4. Exit" << endl;
 
-    do {
-        cout << "\n========== MAIN MENU ==========\n";
-        cout << "1. Add Students\n";
-        cout << "2. Display Results\n";
-        cout << "3. Class Statistics\n";
-        cout << "4. Exit\n";
         cout << "Enter your choice: ";
+        cin >> choice;
 
-        if (!(cin >> choice)) {
-            cout << "Invalid input!\n";
-            cin.clear();
-            cin.ignore(10000, '\n');
-            choice = 0;
-            continue;
-        }
+        switch (choice)
+        {
+        case 1:
 
-        switch (choice) {
+            cout << "Enter number of students: ";
+            cin >> n;
 
-        case 1: {
-            int newCount;
-
-            if (studentCount >= MAX_STUDENTS) {
-                cout << "Student list is full!\n";
-                break;
+            while (n < 1 || n > MAX)
+            {
+                cout << "Invalid number! Try again: ";
+                cin >> n;
             }
 
-            cout << "How many students? ";
-
-            if (!(cin >> newCount)) {
-                cout << "Invalid input!\n";
-                cin.clear();
-                cin.ignore(10000, '\n');
-                break;
-            }
-
-            if (newCount <= 0 ||
-                newCount > MAX_STUDENTS - studentCount) {
-                cout << "Invalid number of students!\n";
-                break;
-            }
-
-            for (int i = 0; i < newCount; i++) {
-
-                int index = studentCount;
-
+            for (int i = 0; i < n; i++)
+            {
                 cout << "\nEnter student name: ";
-                cin >> ws;
-                getline(cin, names[index]);
+                cin >> name[i];
 
-                totals[index] = 0;
+                cout << "Enter first mark: ";
+                cin >> mark1[i];
 
-                for (int j = 0; j < SUBJECTS; j++) {
-
-                    do {
-                        cout << "Enter "
-                             << subjectNames[j]
-                             << " mark (0-100): ";
-
-                        if (!(cin >> marks[index][j])) {
-                            cout << "Invalid input!\n";
-                            cin.clear();
-                            cin.ignore(10000, '\n');
-                            marks[index][j] = -1;
-                        }
-                        else if (marks[index][j] < 0 ||
-                                 marks[index][j] > 100) {
-                            cout << "Mark must be between 0 and 100!\n";
-                        }
-
-                    } while (marks[index][j] < 0 ||
-                             marks[index][j] > 100);
-
-                    totals[index] += marks[index][j];
+                while (mark1[i] < 0 || mark1[i] > 100)
+                {
+                    cout << "Invalid mark! Try again: ";
+                    cin >> mark1[i];
                 }
 
-                averages[index] = totals[index] / SUBJECTS;
+                cout << "Enter second mark: ";
+                cin >> mark2[i];
 
-                if (averages[index] >= 90)
-                    grades[index] = "A";
-                else if (averages[index] >= 80)
-                    grades[index] = "B";
-                else if (averages[index] >= 70)
-                    grades[index] = "C";
-                else if (averages[index] >= 60)
-                    grades[index] = "D";
-                else
-                    grades[index] = "F";
-
-                if (averages[index] >= PASS_MARK) {
-                    if (marks[index][0] >= PASS_MARK &&
-                        marks[index][1] >= PASS_MARK &&
-                        marks[index][2] >= PASS_MARK) {
-                        statuses[index] = "Pass";
-                    }
-                    else {
-                        statuses[index] = "Fail";
-                    }
-                }
-                else {
-                    statuses[index] = "Fail";
+                while (mark2[i] < 0 || mark2[i] > 100)
+                {
+                    cout << "Invalid mark! Try again: ";
+                    cin >> mark2[i];
                 }
 
-                studentCount++;
+                cout << "Enter third mark: ";
+                cin >> mark3[i];
+
+                while (mark3[i] < 0 || mark3[i] > 100)
+                {
+                    cout << "Invalid mark! Try again: ";
+                    cin >> mark3[i];
+                }
+
+                avg[i] = (mark1[i] + mark2[i] + mark3[i]) / 3.0;
             }
 
-            cout << "\nStudents added successfully!\n";
+            cout << "Data saved successfully!" << endl;
             break;
-        }
 
-        case 2: {
+        case 2:
 
-            if (studentCount == 0) {
-                cout << "No students available!\n";
+            if (n == 0)
+            {
+                cout << "Please enter students data first!" << endl;
             }
-            else {
-                cout << "\n========== RESULTS ==========\n";
+            else
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    cout << "\nStudent Name: " << name[i] << endl;
+                    cout << "Average: " << avg[i] << endl;
 
-                cout << left
-                     << setw(20) << "Name"
-                     << setw(10) << "Total"
-                     << setw(12) << "Average"
-                     << setw(10) << "Grade"
-                     << "Status\n";
+                    if (avg[i] >= 50 && mark1[i] >= 50 &&
+                        mark2[i] >= 50 && mark3[i] >= 50)
+                    {
+                        cout << "Result: Passed" << endl;
 
-                for (int i = 0; i < studentCount; i++) {
-                    cout << left
-                         << setw(20) << names[i]
-                         << setw(10) << totals[i]
-                         << setw(12) << fixed
-                         << setprecision(2) << averages[i]
-                         << setw(10) << grades[i]
-                         << statuses[i] << "\n";
-                }
-            }
-
-            break;
-        }
-
-        case 3: {
-
-            if (studentCount == 0) {
-                cout << "No students available!\n";
-            }
-            else {
-                int passed = 0;
-                int failed = 0;
-                double classTotal = 0;
-                double highest = averages[0];
-                double lowest = averages[0];
-                string topStudent = names[0];
-
-                for (int i = 0; i < studentCount; i++) {
-
-                    classTotal += averages[i];
-
-                    if (statuses[i] == "Pass")
-                        passed++;
+                        if (avg[i] >= 85)
+                            cout << "Grade: Excellent" << endl;
+                        else if (avg[i] >= 75)
+                            cout << "Grade: Very Good" << endl;
+                        else if (avg[i] >= 65)
+                            cout << "Grade: Good" << endl;
+                        else
+                            cout << "Grade: Pass" << endl;
+                    }
                     else
-                        failed++;
-
-                    if (averages[i] > highest) {
-                        highest = averages[i];
-                        topStudent = names[i];
+                    {
+                        cout << "Result: Failed" << endl;
                     }
+                }
+            }
+            break;
 
-                    if (averages[i] < lowest)
-                        lowest = averages[i];
+        case 3:
+
+            if (n == 0)
+            {
+                cout << "No students data!" << endl;
+            }
+            else
+            {
+                double total = 0;
+
+                for (int i = 0; i < n; i++)
+                {
+                    total = total + avg[i];
                 }
 
-                cout << "\n====== CLASS STATISTICS ======\n";
-                cout << "Students: " << studentCount << "\n";
-                cout << "Class Average: "
-                     << classTotal / studentCount << "\n";
-                cout << "Passed: " << passed << "\n";
-                cout << "Failed: " << failed << "\n";
-                cout << "Highest Average: " << highest << "\n";
-                cout << "Top Student: " << topStudent << "\n";
-                cout << "Lowest Average: " << lowest << "\n";
+                cout << "Class Average = " << total / n << endl;
             }
-
             break;
-        }
 
         case 4:
-            cout << "Thank you for using our program!\n";
+
+            cout << "Goodbye!" << endl;
             break;
 
         default:
-            cout << "Invalid choice! Choose 1-4.\n";
+
+            cout << "Invalid choice! Try again." << endl;
         }
 
     } while (choice != 4);
